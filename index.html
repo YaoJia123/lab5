@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>个人简历 - Lab5</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            background-color: #f0f2f5;
+            padding: 50px 0;
+        }
+
+        /* 1. 父子相绝实现居中：父元素相对定位，子元素绝对定位 */
+        .resume-wrapper {
+            position: relative; /* 父相 */
+            width: 800px;
+            height: 900px;
+            margin: 0 auto; /* 水平居中 */
+        }
+        .resume-container {
+            position: absolute; /* 子绝 */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* 完全居中 */
+            width: 100%;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        /* 个人信息头部 */
+        .resume-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #409eff;
+            padding-bottom: 20px;
+        }
+
+        /* 个人照片容器 */
+        .photo-container {
+            position: relative;
+            width: 120px;
+            height: 150px;
+            margin-right: 30px;
+        }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            /* 初始状态：不透明 */
+            opacity: 1;
+            transition: all 0.3s ease;
+        }
+        /* 播放按钮，默认隐藏 */
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 50%;
+            color: white;
+            text-align: center;
+            line-height: 50px;
+            font-size: 20px;
+            /* 默认隐藏 */
+            display: none;
+        }
+        /* 鼠标移入时效果 */
+        .photo-container:hover img {
+            opacity: 0.5;
+        }
+        .photo-container:hover .play-btn {
+            display: block;
+        }
+
+        .header-info h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .header-info p {
+            color: #666;
+            margin: 3px 0;
+        }
+
+        /* 简历内容模块 */
+        .section {
+            margin-bottom: 25px;
+        }
+        .section h2 {
+            color: #409eff;
+            border-left: 4px solid #409eff;
+            padding-left: 10px;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .section .item {
+            display: flex;
+            margin: 8px 0;
+        }
+        .section .item .label {
+            width: 100px;
+            font-weight: bold;
+            color: #333;
+        }
+        .section .item .content {
+            flex: 1;
+            color: #666;
+        }
+
+        /* 2. 固定定位的广告 */
+        .ad-banner {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 150px;
+            height: 200px;
+            background-color: #ff7d00;
+            color: white;
+            text-align: center;
+            line-height: 200px;
+            font-size: 16px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- 固定广告 -->
+    <div class="ad-banner">
+        限时优惠广告
+    </div>
+
+    <!-- 简历容器 -->
+    <div class="resume-wrapper">
+        <div class="resume-container">
+            <!-- 头部信息 -->
+            <div class="resume-header">
+                <div class="photo-container">
+                    <!-- 替换成你的照片路径 -->
+                    <img src="https://picsum.photos/120/150" alt="个人照片">
+                    <div class="play-btn">▶</div>
+                </div>
+                <div class="header-info">
+                    <h1>张三</h1>
+                    <p>求职意向：前端开发工程师</p>
+                    <p>电话：138-XXXX-XXXX | 邮箱：zhangsan@example.com</p>
+                </div>
+            </div>
+
+            <!-- 教育背景 -->
+            <div class="section">
+                <h2>教育背景</h2>
+                <div class="item">
+                    <div class="label">学校</div>
+                    <div class="content">XX大学 | 计算机科学与技术 | 本科</div>
+                </div>
+                <div class="item">
+                    <div class="label">时间</div>
+                    <div class="content">2021.09 - 2025.06</div>
+                </div>
+            </div>
+
+            <!-- 专业技能 -->
+            <div class="section">
+                <h2>专业技能</h2>
+                <div class="item">
+                    <div class="label">前端技术</div>
+                    <div class="content">HTML/CSS/JavaScript、Vue、React</div>
+                </div>
+                <div class="item">
+                    <div class="label">其他技能</div>
+                    <div class="content">Git、Linux、MySQL、Python</div>
+                </div>
+            </div>
+
+            <!-- 项目经历 -->
+            <div class="section">
+                <h2>项目经历</h2>
+                <div class="item">
+                    <div class="label">项目一</div>
+                    <div class="content">个人博客网站 | 负责前端页面开发与响应式适配</div>
+                </div>
+                <div class="item">
+                    <div class="label">项目二</div>
+                    <div class="content">电商管理后台 | 使用Vue开发商品管理、订单管理模块</div>
+                </div>
+            </div>
+
+            <!-- 自我评价 -->
+            <div class="section">
+                <h2>自我评价</h2>
+                <div class="item">
+                    <div class="content">热爱前端开发，学习能力强，具备良好的沟通能力和团队协作精神，对新技术有浓厚兴趣。</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
